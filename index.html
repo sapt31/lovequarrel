@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Love ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", Arial, sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(to right, #ff758c, #ff7eb3);
+      overflow: hidden;
+      color: white;
+      text-align: center;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 550px;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 35px;
+      border-radius: 25px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.2);
+      animation: fadeIn 2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      margin-bottom: 10px;
+      animation: slideDown 1.5s ease;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    p {
+      font-size: 1.1rem;
+      margin-top: 10px;
+      opacity: 0.9;
+    }
+
+    .photo {
+      margin-top: 20px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 4px solid white;
+      object-fit: cover;
+      box-shadow: 0px 0px 20px rgba(255, 255, 255, 0.4);
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { box-shadow: 0px 0px 15px rgba(255, 255, 255, 0.4); }
+      to { box-shadow: 0px 0px 30px rgba(255, 255, 255, 0.9); }
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      background: white;
+      color: #ff4b7d;
+      font-size: 1rem;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background: #ffe3ec;
+    }
+
+    .hidden-message {
+      display: none;
+      margin-top: 20px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      animation: popUp 1s ease;
+    }
+
+    @keyframes popUp {
+      from { opacity: 0; transform: scale(0.5); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      color: white;
+      font-size: 20px;
+      animation: float 5s linear infinite;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    .music-btn {
+      margin-top: 15px;
+      background: #ff4b7d;
+      color: white;
+    }
+
+    .music-btn:hover {
+      background: #ff2f68;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Hey shona 🌷</h1>
+    <p>sorry letter 🫶</p>
+
+    <!-- Photo -->
+    <img src="photo.jpg" class="photo" alt="My Love Photo">
+
+    <br>
+
+    <!-- Music button -->
+    <button class="music-btn" onclick="toggleMusic()">🎵 Play Music</button>
+
+    <button onclick="showMessage()">💌 Click For Message</button>
+
+    <div class="hidden-message" id="message">
+      i am sorry vani for the last night or even prevoius nights i love you so much🫶
+     i made this site ik its not enough lekin i love you and i am very grateful for having you in my life🌷
+     i will attach a song left to this message please forgive me baby i lovee you so muchh vani -apki thumthumi 🌸
+    </div>
+  </div>
+
+  <!-- Audio file -->
+  <audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg">
+    Your browser does not support audio.
+  </audio>
+
+  <script>
+    function showMessage() {
+      document.getElementById("message").style.display = "block";
+    }
+
+    // Music Play/Pause
+    let playing = false;
+    function toggleMusic() {
+      let music = document.getElementById("bgMusic");
+      let btn = document.querySelector(".music-btn");
+
+      if (!playing) {
+        music.play();
+        btn.innerHTML = "⏸ Pause Music";
+        playing = true;
+      } else {
+        music.pause();
+        btn.innerHTML = "🎵 Play Music";
+        playing = false;
+      }
+    }
+
+    // Hearts animation
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "🌸";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 30 + 10 + "px";
+      heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }, 300);
+  </script>
+
+</body>
+</html>
